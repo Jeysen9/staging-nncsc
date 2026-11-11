@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register — Namibia National Cybersecurity Competition</title>
+<meta name="description" content="2026 NNCSC registration page UI mockup.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/nncsc-emblem.svg">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head><body data-page="register">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="../" aria-label="NNCSC Home">
+      <img src="../assets/images/nncsc-emblem.svg" alt="" width="50" height="58">
+      <span class="brand-type"><strong>NNCSC</strong><small>NAMIBIA NATIONAL<br>CYBER SECURITY COMPETITION</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+      <a data-menu-page="home" href="../">Home</a>
+      <div class="nav-group"><button type="button" class="nav-dropdown" aria-expanded="false">Competition <span aria-hidden="true">⌄</span></button><div class="nav-submenu"><a href="../competition-teams/">Teams Breakdown</a><a href="../competition-rules/">Competition Rules</a><a href="../register/">Attend</a><a href="../register/">Register</a></div></div>
+      <div class="nav-group"><button type="button" class="nav-dropdown" aria-expanded="false">Sponsor <span aria-hidden="true">⌄</span></button><div class="nav-submenu"><a href="../home-2/#sponsorship">Sponsorship Value Proposition</a><a href="../home-2/#partners">Our Sponsors</a><a href="../home-2/#sponsorship">Become a Sponsor</a></div></div>
+      <div class="nav-group"><button type="button" class="nav-dropdown" aria-expanded="false">About <span aria-hidden="true">⌄</span></button><div class="nav-submenu"><a href="../#upcoming">Upcoming Events</a><a href="../home-2/#winners">Past Events</a><a href="../nncsc-overview/">NNCSC Overview</a><a href="../team-members/">Stakeholder</a><a href="../contact-us/">Contact NNCSC</a></div></div>
+      <a href="https://icc2026.au/" target="_blank" rel="noopener noreferrer">ICC ↗</a>
+      <a href="https://africaricc.org/" target="_blank" rel="noopener noreferrer">AFRICC ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content"><section class="page-hero"><div class="container"><div class="eyebrow">REGISTER</div><h1>Register</h1></div></section>
+<section class="section section-muted"><div class="container"><div class="section-intro"><span class="section-overline">Registration is Now Open.</span><h2>12th NNCSC REGISTRATION 2026</h2><p>Registration is required to attend the competition. Please complete the form below.</p></div><div class="form-panel content-narrow"><div class="form-notice"><strong>Local staging demonstration:</strong> This form replicates the publicly visible fields for UI testing only. It does not submit information, send emails or save personal data.</div><p>Kindly complete all required fields below. Middle name is optional. The “Other” fields are required only when “Other” is selected.</p>
+<form class="demo-form" data-demo-form="register">
+<div class="form-two"><label>Competition Role *<select name="competition_role" required><option value="">Select your Competition Role</option><option>Competitor</option><option>Team Representative</option><option>Competition Official</option><option>Sponsor</option><option>Guest / Attendee</option><option>Other</option></select></label><label>T-shirt Size *<select name="shirt" required><option value="">Select T-shirt size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label></div>
+<div class="form-two"><label>Select your Career Title *<select name="career" id="career-title" required><option value="">Select your Career Title</option><option>Student</option><option>Lecturer</option><option>Cybersecurity Professional</option><option>IT Professional</option><option>Educator</option><option>Other</option></select></label><label id="career-other-label" hidden>If “Other”, specify your Career Title *<input name="career_other" id="career-other" placeholder="Type your career/professional title"></label></div>
+<div class="form-two"><label>Title *<select name="title" required><option value="">Select title</option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Dr</option><option>Prof</option><option>Other</option></select></label><label>First Name *<input name="first_name" required autocomplete="given-name"></label></div>
+<div class="form-two"><label>Middle Name<input name="middle_name" autocomplete="additional-name"></label><label>Last Name *<input name="last_name" required autocomplete="family-name"></label></div>
+<div class="form-two"><label>Name of your Organisation/Institution *<select name="institution" id="institution" required><option value="">Select Institution</option><option>NUST</option><option>UNAM</option><option>IUM</option><option>Lingua College</option><option>Other</option></select></label><label id="institution-other-label" hidden>If “Other”, please specify *<input name="institution_other" id="institution-other" placeholder="Type the organisation/institution name"></label></div>
+<label>Street Address *<input name="address" required autocomplete="street-address"></label>
+<div class="form-two"><label>Your E-mail *<input name="email" type="email" required autocomplete="email"></label><label>Mobile Number *<input name="mobile" type="tel" required autocomplete="tel" placeholder="Enter your mobile number"></label></div>
+<label>Will you bring a corporate banner? *<select name="banner" required><option value="">Select an option</option><option>Yes</option><option>No</option></select></label>
+<button class="btn btn-primary" type="submit">Register →</button><p class="form-message" role="status" aria-live="polite"></p></form></div><p class="status-note mt-3">Field options are approximations where the public page did not reveal all dropdown values. Check the live form before production use.</p></div></section>
+</main>
+<footer class="footer">
+ <div class="container footer-grid">
+  <div class="footer-intro"><a class="footer-brand" href="../"><img src="../assets/images/nncsc-emblem.svg" width="52" height="60" alt=""><span>NNCSC</span></a><p>Namibia National Cyber Security Competition. Learning, training and collaboration since 2015.</p></div>
+  <div><h3>Quick Links</h3><a href="../">Home</a><a href="../competition-teams/">Teams Breakdown</a><a href="../competition-rules/">Competition Rules</a><a href="../register/">Register</a></div>
+  <div><h3>About NNCSC</h3><a href="../nncsc-overview/">NNCSC Overview</a><a href="../team-members/">Stakeholders</a><a href="../home-2/">More information</a><a href="../contact-us/">Contact</a></div>
+  <div class="footer-message"><h3>Contact Form</h3><form class="demo-form compact-form" data-demo-form="contact"><div class="form-two"><label>Name *<input name="name" required autocomplete="name" placeholder="Name"></label><label>Phone *<input name="phone" required autocomplete="tel" placeholder="Phone"></label></div><label>Email *<input name="email" type="email" required autocomplete="email" placeholder="Email"></label><label>Message *<textarea name="message" required rows="3" placeholder="Message"></textarea></label><button class="btn btn-primary" type="submit">Send Message →</button><p class="form-message" role="status" aria-live="polite"></p></form></div>
+ </div>
+ <div class="footer-bottom container"><span>© 2026 NNCSC. Local public-site staging reconstruction.</span><span><a href="../contact-us/">Contact</a> · <a href="../nncsc-overview/">About</a></span></div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+</body></html>

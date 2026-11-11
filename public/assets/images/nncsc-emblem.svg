@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="106" viewBox="0 0 90 106" role="img" aria-label="Stylized NNCSC emblem">
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f1bc46"/><stop offset="1" stop-color="#d58e2e"/></linearGradient></defs>
+<path d="M45 5 82 17v37c0 22-14 38-37 48C22 92 8 76 8 54V17Z" fill="#09214e" stroke="url(#g)" stroke-width="5"/>
+<path d="M45 19 70 27v26c0 14-9 26-25 34-16-8-25-20-25-34V27Z" fill="none" stroke="#4cb6ed" stroke-width="1.8" opacity=".75"/>
+<path d="M29 53h10m12 0h10M45 39v7m0 15v8M31 43l7 6m14 8 7 6m-28 0 7-6m14-8 7-6" stroke="#8ae2ff" stroke-linecap="round" stroke-width="3"/>
+<rect x="38" y="46" width="14" height="15" rx="2" fill="#f1bc46"/><rect x="42" y="50" width="6" height="7" rx="1" fill="#08224c"/>
+</svg>

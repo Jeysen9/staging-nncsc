@@ -1,0 +1,5 @@
+[build]
+  command = "python3 build.py"
+  publish = "dist"
+
+# Direct manual deployments can upload the dist/ directory without this file.
