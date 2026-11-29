@@ -1,62 +1,42 @@
-#!/usr/bin/env python3
-"""Build the public NNCSC static staging clone using the Python standard library.
-Run: python build.py
-Output: dist/ (the folder to upload to Netlify).
-"""
+"""Generate the static site. Edit src/ and public/ and rebuild with Python 3."""
 from pathlib import Path
 from shutil import copytree, rmtree
 from html import escape
+import json
+from src.components.archive import gallery, timeline, year_links
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src'
-DEST = ROOT / 'dist'
-PAGES = {
-    'home': ('', 'Home', 'Public homepage with upcoming competition, introduction, timeline.'),
-    'home-2': ('home-2', 'HOME', 'Alternative home page with expanded content.'),
-    'nncsc-overview': ('nncsc-overview', 'NNCSC Overview', 'About the Namibia National Cyber Security Competition.'),
-    'competition-teams': ('competition-teams', 'Teams Breakdown', 'Teams and defined roles within the NNCSC.'),
-    'competition-rules': ('competition-rules', 'Competition Rules', 'Competition policy section summaries and original source.'),
-    'register': ('register', 'Register', '2026 NNCSC registration page UI mockup.'),
-    'team-members': ('team-members', 'Stakeholders', 'NNCSC committee, team members and official roles.'),
-    'contact-us': ('contact-us', 'Contact NNCSC', 'Competition contact page and local demo form.'),
-}
+DIST = ROOT / 'dist'
+TITLES = {'home':'Home', 'home-2':'HOME', 'nncsc-overview':'NNCSC Overview',
+          'competition-rules':'Competition Rules', 'competition-teams':'Teams Breakdown',
+          'register':'Register', 'team-members':'Stakeholders', 'contact-us':'Contact NNCSC'}
 
+def read(name):
+    return (SRC / name).read_text(encoding='utf-8')
 
 def build():
-    if DEST.exists():
-        rmtree(DEST)
-    DEST.mkdir(parents=True)
-    copytree(ROOT / 'public' / 'assets', DEST / 'assets')
-    layout_header = (SRC / 'layout' / 'header.html').read_text(encoding='utf8')
-    layout_footer = (SRC / 'layout' / 'footer.html').read_text(encoding='utf8')
-    for key, (slug, title, description) in PAGES.items():
-        relative = '../' if slug else './'
-        content = (SRC / 'pages' / f'{key}.html').read_text(encoding='utf8')
-        navigation = layout_header.replace('{{BASE}}', relative)
-        footer = layout_footer.replace('{{BASE}}', relative)
-        main = content.replace('{{BASE}}', relative)
-        if key == 'home':
-            navigation = navigation.replace('data-menu-page="home"','class="active" aria-current="page"')
-        path = DEST / slug if slug else DEST
-        path.mkdir(parents=True, exist_ok=True)
-        html = f'''<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)} — Namibia National Cybersecurity Competition</title>
-<meta name="description" content="{escape(description)}">
-<link rel="icon" type="image/svg+xml" href="{relative}assets/images/nncsc-emblem.svg">
-<link rel="stylesheet" href="{relative}assets/css/site.css">
-</head><body data-page="{escape(key)}">
-<a class="skip-link" href="#main-content">Skip to content</a>
-{navigation}
-<main id="main-content">{main}</main>
-{footer}
-<script src="{relative}assets/js/site.js" defer></script>
-</body></html>'''
-        (path / 'index.html').write_text(html,encoding='utf8')
-    (DEST / '_redirects').write_text('# Netlify pretty URL support; generated static folders work without redirects.\n',encoding='utf8')
-    print(f'Built {len(PAGES)} pages at {DEST}')
-
-
-if __name__ == '__main__':
+    if DIST.exists():
+        rmtree(DIST)
+    copytree(ROOT / 'public', DIST)
+    editions = json.loads(read('content/editions.json'))
+    shell = read('layout/document.html').replace('{{header}}', read('layout/header.html')).replace('{{footer}}', read('layout/footer.html'))
+    def write(route, title, body, module=None):
+        folder = DIST / route
+        folder.mkdir(parents=True, exist_ok=True)
+        script = f'<script type="module" src="/assets/js/{module}.js"></script>' if module else ''
+        result = shell.replace('{{title}}', escape(title)).replace('{{content}}', body).replace('{{script}}', script)
+        (folder / 'index.html').write_text(result, encoding='utf-8')
+    for key, title in TITLES.items():
+        body = read(f'pages/{key}.html')
+        theme = '2026 THEME:' + (' Security is a state of mind, are you in?' if key=='home' else '')
+        for token, value in [('cover',read('components/cover.html').replace('{{theme}}',theme)),
+                             ('skills',read('components/skills.html')), ('timeline',timeline(editions)), ('yearlinks',year_links(editions))]:
+            body = body.replace('{{'+token+'}}',value)
+        write('' if key=='home' else key,title,body,'timeline' if key.startswith('home') else None)
+    for ed in editions:
+        write(f'gallery/{ed["year"]}', f'{ed["year"]} Gallery',gallery(ed,editions),'gallery')
+    (DIST/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+    print(f'Built {len(TITLES)} main pages and {len(editions)} galleries.')
+if __name__=='__main__':
     build()

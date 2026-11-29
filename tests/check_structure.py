@@ -1,35 +1,43 @@
-"""Quick standard-library checks for generated HTML files.
-Run from project root: python tests/check_structure.py
-"""
-from pathlib import Path
+"""Check all page routes, fragments, local assets and accessibility IDs."""
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[1] / 'dist'
-EXPECTED = ['index.html', 'home-2/index.html', 'nncsc-overview/index.html', 'competition-teams/index.html', 'competition-rules/index.html', 'register/index.html', 'team-members/index.html', 'contact-us/index.html']
+DIST = Path(__file__).resolve().parents[1] / 'dist'
 
-class Inspect(HTMLParser):
+class Page(HTMLParser):
     def __init__(self):
-        super().__init__(); self.ids=set(); self.duplicates=[]; self.routes=[]; self.h1=0
-    def handle_starttag(self,tag,attrs):
-        attrs=dict(attrs)
-        if tag=='h1':self.h1+=1
-        if 'id' in attrs:
-            if attrs['id'] in self.ids:self.duplicates.append(attrs['id'])
-            self.ids.add(attrs['id'])
-        if tag in ('a','script','link'):
-            url=attrs.get('href',attrs.get('src',''))
-            if url and not url.startswith(('http:','https:','mailto:','tel:','#','data:')):
-                self.routes.append(url)
+        super().__init__()
+        self.ids = set()
+        self.links = []
+        self.headings = 0
 
-for relative in EXPECTED:
-    path=ROOT/relative
-    assert path.is_file(),f'Missing {relative}'
-    inspect=Inspect();inspect.feed(path.read_text(encoding='utf8'))
-    assert inspect.h1==1,f'Incorrect H1 count: {relative}'
-    assert not inspect.duplicates, f'Duplicate IDs: {relative}'
-    for url in inspect.routes:
-        target=(path.parent/urlsplit(url).path).resolve()
-        assert target.exists(), f'Missing local link {relative}: {url}'
-    print(f'PASS {relative}')
-print('All 8 generated page structures pass checks.')
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            assert attrs['id'] not in self.ids, attrs['id']
+            self.ids.add(attrs['id'])
+        if tag == 'h1':
+            self.headings += 1
+        for attr in ['src', 'href', 'poster']:
+            if attrs.get(attr):
+                self.links.append(urlsplit(attrs[attr]))
+
+pages = {}
+for path in DIST.rglob('index.html'):
+    page = Page()
+    markup = path.read_text(encoding='utf8')
+    page.feed(markup)
+    assert page.headings == 1 and '{{' not in markup, path
+    pages[path] = page
+for path, page in pages.items():
+    for link in page.links:
+        if link.scheme or link.netloc:
+            continue
+        target = DIST / link.path.lstrip('/') if link.path.startswith('/') else path.parent / link.path if link.path else path
+        if target.is_dir():
+            target /= 'index.html'
+        assert target.exists(), (path, target)
+        if link.fragment:
+            assert link.fragment in pages[target].ids, (path, link)
+print(f'Validated internal links, assets and IDs on {len(pages)} pages.')

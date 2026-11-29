@@ -1,0 +1,147 @@
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition {
+    navigation:auto;
+  }
+  ::view-transition-old(root) {
+    animation:depart .2s ease both;
+  }
+  ::view-transition-new(root) {
+    animation:arrive .48s var(--ease) both;
+  }
+  @keyframes depart {
+    to {
+      opacity:0;
+      transform:translateY(-8px);
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity:0;
+      transform:translateY(18px);
+    }
+  }
+  .cover-body h1,.cover-body small,.cover-body p,.cover-body .action {
+    animation:cover-in .85s var(--ease) backwards;
+  }
+  .cover-body h1 {
+    animation-delay:.06s;
+  }
+  .cover-body p {
+    animation-delay:.13s;
+  }
+  .cover-body .action {
+    animation-delay:.2s;
+  }
+  @keyframes cover-in {
+    from {
+      opacity:0;
+      transform:translateY(25px);
+      clip-path:inset(0 0 100%);
+    }
+    to {
+      opacity:1;
+      transform:none;
+      clip-path:inset(0);
+    }
+  }
+  .word {
+    display:inline-block;
+    overflow:clip;
+    vertical-align:bottom;
+    padding-bottom:.12em;
+    margin-bottom:-.12em;
+  }
+  .word>span {
+    display:inline-block;
+  }
+  :is(h2,h3).enter .word>span {
+    animation:rise .92s var(--ease) backwards;
+  }
+  .word:nth-child(2n)>span {
+    animation-delay:65ms;
+  }
+  .word:nth-child(3n)>span {
+    animation-delay:135ms;
+  }
+  .word:nth-child(4n)>span {
+    animation-delay:180ms;
+  }
+  @keyframes rise {
+    from {
+      transform:translateY(110%) rotate(3deg);
+      opacity:0;
+    }
+    to {
+      transform:none;
+      opacity:1;
+    }
+  }
+  .enter[data-wipe],.edition.turn .edition-art {
+    animation:wipe .95s var(--ease) backwards;
+  }
+  .enter[data-wipe] img {
+    animation:settle 1.1s var(--ease);
+  }
+  @keyframes wipe {
+    from {
+      clip-path:inset(0 100% 0 0);
+    }
+    to {
+      clip-path:inset(0);
+    }
+  }
+  @keyframes settle {
+    from {
+      transform:scale(1.09);
+    }
+    to {
+      transform:none;
+    }
+  }
+  .enter[data-copy],.edition.turn .edition-copy {
+    animation:arrive .7s var(--ease) backwards;
+  }
+  .spread.enter:before {
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:2px;
+    background:var(--blue);
+    transform-origin:left;
+    animation:sweep .95s var(--ease);
+  }
+  .timeline.enter:before {
+    background:var(--acid);
+  }
+  @keyframes sweep {
+    from {
+      transform:scaleX(0);
+    }
+    to {
+      transform:scaleX(1);
+    }
+  }
+  @supports(animation-timeline:view()) {
+    .terrain {
+      animation:drift linear both;
+      animation-timeline:view();
+      animation-range:exit 0% exit 100%;
+    }
+    @keyframes drift {
+      to {
+        transform:translateY(12%) scale(1.07);
+      }
+    }
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+
