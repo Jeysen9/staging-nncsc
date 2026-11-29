@@ -1,52 +1,186 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Register — Namibia National Cybersecurity Competition</title>
-<meta name="description" content="2026 NNCSC registration page UI mockup.">
-<link rel="icon" type="image/svg+xml" href="../assets/images/nncsc-emblem.svg">
-<link rel="stylesheet" href="../assets/css/site.css">
-</head><body data-page="register">
-<a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header" id="site-header">
-  <div class="header-inner container">
-    <a class="brand" href="../" aria-label="NNCSC Home">
-      <img src="../assets/images/nncsc-emblem.svg" alt="" width="50" height="58">
-      <span class="brand-type"><strong>NNCSC</strong><small>NAMIBIA NATIONAL<br>CYBER SECURITY COMPETITION</small></span>
-    </a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
-    <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
-      <a data-menu-page="home" href="../">Home</a>
-      <div class="nav-group"><button type="button" class="nav-dropdown" aria-expanded="false">Competition <span aria-hidden="true">⌄</span></button><div class="nav-submenu"><a href="../competition-teams/">Teams Breakdown</a><a href="../competition-rules/">Competition Rules</a><a href="../register/">Attend</a><a href="../register/">Register</a></div></div>
-      <div class="nav-group"><button type="button" class="nav-dropdown" aria-expanded="false">Sponsor <span aria-hidden="true">⌄</span></button><div class="nav-submenu"><a href="../home-2/#sponsorship">Sponsorship Value Proposition</a><a href="../home-2/#partners">Our Sponsors</a><a href="../home-2/#sponsorship">Become a Sponsor</a></div></div>
-      <div class="nav-group"><button type="button" class="nav-dropdown" aria-expanded="false">About <span aria-hidden="true">⌄</span></button><div class="nav-submenu"><a href="../#upcoming">Upcoming Events</a><a href="../home-2/#winners">Past Events</a><a href="../nncsc-overview/">NNCSC Overview</a><a href="../team-members/">Stakeholder</a><a href="../contact-us/">Contact NNCSC</a></div></div>
-      <a href="https://icc2026.au/" target="_blank" rel="noopener noreferrer">ICC ↗</a>
-      <a href="https://africaricc.org/" target="_blank" rel="noopener noreferrer">AFRICC ↗</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main-content"><section class="page-hero"><div class="container"><div class="eyebrow">REGISTER</div><h1>Register</h1></div></section>
-<section class="section section-muted"><div class="container"><div class="section-intro"><span class="section-overline">Registration is Now Open.</span><h2>12th NNCSC REGISTRATION 2026</h2><p>Registration is required to attend the competition. Please complete the form below.</p></div><div class="form-panel content-narrow"><div class="form-notice"><strong>Local staging demonstration:</strong> This form replicates the publicly visible fields for UI testing only. It does not submit information, send emails or save personal data.</div><p>Kindly complete all required fields below. Middle name is optional. The “Other” fields are required only when “Other” is selected.</p>
-<form class="demo-form" data-demo-form="register">
-<div class="form-two"><label>Competition Role *<select name="competition_role" required><option value="">Select your Competition Role</option><option>Competitor</option><option>Team Representative</option><option>Competition Official</option><option>Sponsor</option><option>Guest / Attendee</option><option>Other</option></select></label><label>T-shirt Size *<select name="shirt" required><option value="">Select T-shirt size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label></div>
-<div class="form-two"><label>Select your Career Title *<select name="career" id="career-title" required><option value="">Select your Career Title</option><option>Student</option><option>Lecturer</option><option>Cybersecurity Professional</option><option>IT Professional</option><option>Educator</option><option>Other</option></select></label><label id="career-other-label" hidden>If “Other”, specify your Career Title *<input name="career_other" id="career-other" placeholder="Type your career/professional title"></label></div>
-<div class="form-two"><label>Title *<select name="title" required><option value="">Select title</option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Dr</option><option>Prof</option><option>Other</option></select></label><label>First Name *<input name="first_name" required autocomplete="given-name"></label></div>
-<div class="form-two"><label>Middle Name<input name="middle_name" autocomplete="additional-name"></label><label>Last Name *<input name="last_name" required autocomplete="family-name"></label></div>
-<div class="form-two"><label>Name of your Organisation/Institution *<select name="institution" id="institution" required><option value="">Select Institution</option><option>NUST</option><option>UNAM</option><option>IUM</option><option>Lingua College</option><option>Other</option></select></label><label id="institution-other-label" hidden>If “Other”, please specify *<input name="institution_other" id="institution-other" placeholder="Type the organisation/institution name"></label></div>
-<label>Street Address *<input name="address" required autocomplete="street-address"></label>
-<div class="form-two"><label>Your E-mail *<input name="email" type="email" required autocomplete="email"></label><label>Mobile Number *<input name="mobile" type="tel" required autocomplete="tel" placeholder="Enter your mobile number"></label></div>
-<label>Will you bring a corporate banner? *<select name="banner" required><option value="">Select an option</option><option>Yes</option><option>No</option></select></label>
-<button class="btn btn-primary" type="submit">Register →</button><p class="form-message" role="status" aria-live="polite"></p></form></div><p class="status-note mt-3">Field options are approximations where the public page did not reveal all dropdown values. Check the live form before production use.</p></div></section>
-</main>
-<footer class="footer">
- <div class="container footer-grid">
-  <div class="footer-intro"><a class="footer-brand" href="../"><img src="../assets/images/nncsc-emblem.svg" width="52" height="60" alt=""><span>NNCSC</span></a><p>Namibia National Cyber Security Competition. Learning, training and collaboration since 2015.</p></div>
-  <div><h3>Quick Links</h3><a href="../">Home</a><a href="../competition-teams/">Teams Breakdown</a><a href="../competition-rules/">Competition Rules</a><a href="../register/">Register</a></div>
-  <div><h3>About NNCSC</h3><a href="../nncsc-overview/">NNCSC Overview</a><a href="../team-members/">Stakeholders</a><a href="../home-2/">More information</a><a href="../contact-us/">Contact</a></div>
-  <div class="footer-message"><h3>Contact Form</h3><form class="demo-form compact-form" data-demo-form="contact"><div class="form-two"><label>Name *<input name="name" required autocomplete="name" placeholder="Name"></label><label>Phone *<input name="phone" required autocomplete="tel" placeholder="Phone"></label></div><label>Email *<input name="email" type="email" required autocomplete="email" placeholder="Email"></label><label>Message *<textarea name="message" required rows="3" placeholder="Message"></textarea></label><button class="btn btn-primary" type="submit">Send Message →</button><p class="form-message" role="status" aria-live="polite"></p></form></div>
- </div>
- <div class="footer-bottom container"><span>© 2026 NNCSC. Local public-site staging reconstruction.</span><span><a href="../contact-us/">Contact</a> · <a href="../nncsc-overview/">About</a></span></div>
-</footer>
-
-<script src="../assets/js/site.js" defer></script>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#090e15"><title>Register — Namibia National Cyber Security Competition</title>
+<link rel="icon" href="/assets/images/official/nncsc-logo.webp">
+<link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/sections.css"><link rel="stylesheet" href="/assets/css/motion.css">
+<script type="module" src="/assets/js/main.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap mast-row">
+<a class="brand" href="/" aria-label="NNCSC Home"><img src="/assets/images/official/nncsc-logo.webp" alt=""><strong>NNCSC</strong><span>NAMIBIA NATIONAL<br>CYBER SECURITY COMPETITION</span></a>
+<nav class="quick" aria-label="Primary"><a href="/competition-teams/">Competition</a><a href="/#timeline">Past Events</a><a href="/nncsc-overview/">About</a><a href="/contact-us/">Contact NNCSC</a></nav>
+<details class="menu"><summary>Menu <i aria-hidden="true"></i></summary><nav class="sheet" aria-label="Full site navigation"><div class="wrap columns">
+<div><a href="/">Home</a><a href="/competition-teams/">Teams Breakdown</a><a href="/competition-rules/">Competition Rules</a><a href="/register/">Attend</a><a href="/register/">Register</a></div>
+<div><a href="/home-2/#sponsorship">Sponsorship Value Proposition</a><a href="/home-2/#partners">Our Sponsors</a><a href="/home-2/#sponsorship">Become a Sponsor</a><a href="/#upcoming">Upcoming Events</a><a href="/home-2/#winners">Past Events</a></div>
+<div><a href="/nncsc-overview/">NNCSC Overview</a><a href="/team-members/">Stakeholder</a><a href="/contact-us/">Contact NNCSC</a><a href="https://icc2026.au/about">ICC</a><a href="https://africaricc.org/">AFRICC</a></div>
+</div></nav></details></div></header>
+<main id="main"><section class="cover interior">
+<div class="wrap">
+<h1>REGISTER</h1>
+</div>
+</section>
+<section class="spread">
+<div class="wrap">
+<small>Registration is Now Open.</small>
+<h2>12th NNCSC REGISTRATION 2026</h2>
+<p>Registration is required to attend the competition. Please complete the form below.</p>
+<p>Kindly complete all required fields below. Middle name is optional. The “Other” fields are required only when “Other” is selected.</p>
+<form data-demo-form method="post" action="#">
+<p class="notice">Preview form. Entries are checked on this device only.</p>
+<div class="fields">
+<label>Select your Competition Role:<select disabled name="your-role" required>
+<option value="">—Please choose an option—</option>
+<option value="Blue Team (Competing)">Blue Team (Competing)</option>
+<option value="Red Team (Attacker)">Red Team (Attacker)</option>
+<option value="Green Team (Judging)">Green Team (Judging)</option>
+<option value="Yellow Team (Logistics)">Yellow Team (Logistics)</option>
+<option value="Orange Team (Customer/Business Simulators)">Orange Team (Customer/Business Simulators)</option>
+<option value="Silver Team (Infrastructure/Platform)">Silver Team (Infrastructure/Platform)</option>
+<option value="Team Captain">Team Captain</option>
+<option value="Team Vice-Captain">Team Vice-Captain</option>
+<option value="Team Coach">Team Coach</option>
+<option value="Organiser">Organiser</option>
+<option value="Sponsor Representative">Sponsor Representative</option>
+<option value="Invited Guest">Invited Guest</option>
+</select>
+</label>
+<label>T-shirt size:<select disabled name="your-t-shirt" required>
+<option value="">—Please choose an option—</option>
+<option value="XS">XS</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+<option value="XXL">XXL</option>
+<option value="3XL">3XL</option>
+<option value="4XL">4XL</option>
+</select>
+</label>
+<label>Select your Career Title:<select disabled name="your-career" required>
+<option value="">—Please choose an option—</option>
+<option value="Student">Student</option>
+<option value="Undergraduate Student">Undergraduate Student</option>
+<option value="MSc Student">MSc Student</option>
+<option value="PhD Student">PhD Student</option>
+<option value="Intern">Intern</option>
+<option value="Lecturer">Lecturer</option>
+<option value="Researcher">Researcher</option>
+<option value="Academic">Academic</option>
+<option value="Judge">Judge</option>
+<option value="Organiser">Organiser</option>
+<option value="Volunteer">Volunteer</option>
+<option value="Professional (Industry)">Professional (Industry)</option>
+<option value="IT Specialist">IT Specialist</option>
+<option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+<option value="Software Developer">Software Developer</option>
+<option value="Engineer">Engineer</option>
+<option value="Policy Maker">Policy Maker</option>
+<option value="Regulator">Regulator</option>
+<option value="Government Official">Government Official</option>
+<option value="Sponsor/Partner">Sponsor/Partner</option>
+<option value="Media/Journalist">Media/Journalist</option>
+<option value="Observer">Observer</option>
+<option value="Mentor/Coach">Mentor/Coach</option>
+<option value="Trainer">Trainer</option>
+<option value="Consultant">Consultant</option>
+<option value="Other">Other</option>
+</select>
+</label>
+<label>If “Other”, specify your Career Title:<input type="text" placeholder="Type your career/professional title" disabled name="career-other">
+</label>
+<label>Title:<select disabled name="title" required>
+<option value="">—Please choose an option—</option>
+<option value="Prof">Prof</option>
+<option value="Assoc. Prof">Assoc. Prof</option>
+<option value="Dr">Dr</option>
+<option value="Mr">Mr</option>
+<option value="Mrs">Mrs</option>
+<option value="Ms">Ms</option>
+<option value="Miss">Miss</option>
+<option value="Mx">Mx</option>
+</select>
+</label>
+<label>First Name:<input type="text" placeholder="" disabled name="first-name" required>
+</label>
+<label>Middle Name:<input type="text" placeholder="" disabled name="middle-name">
+</label>
+<label>Last Name:<input type="text" placeholder="" disabled name="last-name" required>
+</label>
+<label>Name of your Organisation/Institution:<select disabled name="organisation-name" required>
+<option value="">—Please choose an option—</option>
+<option value="--- Academia ---">--- Academia ---</option>
+<option value="Namibia University of Science and Technology (NUST)">Namibia University of Science and Technology (NUST)</option>
+<option value="University of Namibia (UNAM)">University of Namibia (UNAM)</option>
+<option value="The International University of Management (IUM)">The International University of Management (IUM)</option>
+<option value="International Training College - Lingua">International Training College - Lingua</option>
+<option value="Triumphant College">Triumphant College</option>
+<option value="Tenebix School of Excellence">Tenebix School of Excellence</option>
+<option value="Namibian College of Open Learning (NAMCOL)">Namibian College of Open Learning (NAMCOL)</option>
+<option value="Valombola Vocational Training Centre">Valombola Vocational Training Centre</option>
+<option value="Nakayale Vocational Training Centre">Nakayale Vocational Training Centre</option>
+<option value="Rundu Vocational Training Centre">Rundu Vocational Training Centre</option>
+<option value="Windhoek Vocational Training Centre">Windhoek Vocational Training Centre</option>
+<option value="Eenhana Vocational Training Centre">Eenhana Vocational Training Centre</option>
+<option value="Okakarara Vocational Training Centre">Okakarara Vocational Training Centre</option>
+<option value="Zambezi Vocational Training Centre">Zambezi Vocational Training Centre</option>
+<option value="KAYEC">KAYEC</option>
+<option value="--- Financial Institutions ---">--- Financial Institutions ---</option>
+<option value="Standard Bank Namibia">Standard Bank Namibia</option>
+<option value="Capricorn Group Limited">Capricorn Group Limited</option>
+<option value="Nedbank Namibia">Nedbank Namibia</option>
+<option value="First National Bank (FNB) Namibia">First National Bank (FNB) Namibia</option>
+<option value="Bank Windhoek">Bank Windhoek</option>
+<option value="Bank of Namibia">Bank of Namibia</option>
+<option value="Trustco Group Holdings">Trustco Group Holdings</option>
+<option value="--- Telecoms &amp; ICT Companies ---">--- Telecoms &amp; ICT Companies ---</option>
+<option value="MTC Namibia">MTC Namibia</option>
+<option value="Telecom Namibia">Telecom Namibia</option>
+<option value="Paratus Telecom">Paratus Telecom</option>
+<option value="Huawei Namibia">Huawei Namibia</option>
+<option value="Salt Essential IT">Salt Essential IT</option>
+<option value="Altus">Altus</option>
+<option value="Deloitte Namibia">Deloitte Namibia</option>
+<option value="PwC Namibia">PwC Namibia</option>
+<option value="KPMG Namibia">KPMG Namibia</option>
+<option value="Namibia Data Centre">Namibia Data Centre</option>
+<option value="--- Government &amp; Regulators ---">--- Government &amp; Regulators ---</option>
+<option value="Office of the President">Office of the President</option>
+<option value="Office of the Prime Minister">Office of the Prime Minister</option>
+<option value="Ministry of Information and Communication Technology (MICT)">Ministry of Information and Communication Technology (MICT)</option>
+<option value="Ministry of Education, Arts and Culture">Ministry of Education, Arts and Culture</option>
+<option value="Ministry of Higher Education, Training and Innovation">Ministry of Higher Education, Training and Innovation</option>
+<option value="Ministry of Finance and Public Enterprises">Ministry of Finance and Public Enterprises</option>
+<option value="Ministry of Defence and Veteran Affairs">Ministry of Defence and Veteran Affairs</option>
+<option value="Ministry of Home Affairs, Immigration, Safety and Security">Ministry of Home Affairs, Immigration, Safety and Security</option>
+<option value="Namibia Police (NAMPOL)">Namibia Police (NAMPOL)</option>
+<option value="Communications Regulatory Authority of Namibia (CRAN)">Communications Regulatory Authority of Namibia (CRAN)</option>
+<option value="--- Media &amp; Partners ---">--- Media &amp; Partners ---</option>
+<option value="Namibian Broadcasting Corporation (NBC)">Namibian Broadcasting Corporation (NBC)</option>
+<option value="The Namibian">The Namibian</option>
+<option value="New Era">New Era</option>
+<option value="Other (specify below)">Other (specify below)</option>
+</select>
+</label>
+<label>If “Other”, please specify:<input type="text" placeholder="Type the organisation/institution name" disabled name="organisation-other">
+</label>
+<label>Street Address:<textarea disabled name="street" required>
+</textarea>
+</label>
+<label>Your E-mail:<input type="email" placeholder="" disabled name="your-email" required>
+</label>
+<label>Mobile Number:<input type="tel" placeholder="Enter your mobile number" disabled name="your-mobile" required>
+</label>
+<label>Will you bring a corporate banner?<select disabled name="bring-banner" required>
+<option value="">—Please choose an option—</option>
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+</select>
+</label>
+</div>
+<button class="action" disabled>Submit Registration &amp; Generate Invitation</button>
+<output aria-live="polite">
+</output>
+</form>
+</div>
+</section>
+</main><footer><div class="wrap footer-grid"><div><img class="seal" src="/assets/images/official/nncsc-logo.webp" alt="NNCSC"><h2>Contact NNCSC</h2><a href="/contact-us/">Contact us</a> · <a href="/home-2/">Past Events</a></div>
+<div><h3>Contact Form</h3><form data-demo-form action="#" method="post"><div class="fields"><label>Name<input name="name" required disabled></label><label>Phone<input type="tel" name="phone" required disabled></label><label>Email<input type="email" name="email" required disabled></label><label>Message<textarea name="message" required disabled></textarea></label></div><button class="action acid" disabled>Submit</button><output aria-live="polite"></output><p class="notice">Preview form. Entries are checked on this device only.</p></form></div></div></footer>
 </body></html>
